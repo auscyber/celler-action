@@ -1,6 +1,6 @@
-name: "attic-action"
-author: "Ryan Cao"
-description: "Cache Nix derivations with Attic"
+name: "celler-action"
+author: "auscyber"
+description: "Cache Nix derivations with Celler"
 
 branding:
   icon: "layers"
@@ -8,13 +8,13 @@ branding:
 
 inputs:
   endpoint:
-    description: "Attic endpoint"
+    description: "Celler endpoint"
     required: true
   cache:
-    description: "Attic cache name"
+    description: "Celler cache name"
     required: true
   inputs-from:
-    description: "Path to get the Nixpkgs flake input from instead of `github:NixOS/nixpkgs/nixpkgs-unstable`"
+    description: "Path to get the `celler` flake input from instead of `github:blitz/celler`"
     required: false
   include-paths:
     description: "Regular expressions for matching paths to include when pushing (delimited by newlines)"
@@ -23,19 +23,19 @@ inputs:
     description: "Regular expressions for matching paths to exclude when pushing (delimited by newlines)"
     required: false
   push-args:
-    description: "Additional command-line arguments to pass to `attic push`"
+    description: "Additional command-line arguments to pass to `celler push`"
     required: false
   skip-push:
     description: "Disable pushing to the cache automatically"
     required: false
   token:
-    description: "Attic authorization token"
+    description: "Celler authorization token"
     required: false
   skip-use:
-    description: "Set to true to skip using Attic cache as a substituter"
+    description: "Set to true to skip using Celler cache as a substituter"
     required: false
   __internal-dry-run:
-    description: "Skip steps that require interacting with an actual Attic server"
+    description: "Skip steps that require interacting with an actual Celler server"
     required: false
 
 runs:

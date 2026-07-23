@@ -1,12 +1,12 @@
 {
-	"name": "@ryanccn/attic-action",
+	"name": "@auscyber/celler-action",
 	"main": "dist/index.js",
-	"description": "Cache Nix derivations with Attic",
+	"description": "Cache Nix derivations with Celler",
 	"scripts": {
 		"build": "esbuild src/index.ts --outdir=dist --platform=node --format=cjs --bundle --minify-whitespace --minify-syntax",
 		"format": "prettier --write ."
 	},
-	"author": "Ryan Cao <hello@ryanccn.dev>",
+	"author": "auscyber",
 	"license": "MIT",
 	"dependencies": {
 		"@actions/core": "^3.0.1",
