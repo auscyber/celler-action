@@ -3,17 +3,17 @@ import { exec } from "@actions/exec";
 import { findInPath } from "@actions/io";
 
 export const install = async () => {
-	core.startGroup("Install Attic");
+	core.startGroup("Install Celler client");
 
-	core.info("Installing Attic");
+	core.info("Installing Celler client");
 
 	const inputsFrom = core.getInput("inputs-from");
 
 	try {
 		if (inputsFrom) {
-			await exec("nix", ["profile", "add", "--inputs-from", inputsFrom, "nixpkgs#attic-client"]);
+			await exec("nix", ["profile", "add", "--inputs-from", inputsFrom, "celler#celler"]);
 		} else {
-			await exec("nix", ["profile", "add", "github:NixOS/nixpkgs/nixpkgs-unstable#attic-client"]);
+			await exec("nix", ["profile", "add", "github:blitz/celler#celler"]);
 		}
 	} catch (e) {
 		core.setFailed(`Action failed with error: ${e}`);
@@ -23,5 +23,5 @@ export const install = async () => {
 };
 
 export const isInstalled = async () => {
-	return (await findInPath("attic")).length > 0;
+	return (await findInPath("celler")).length > 0;
 };

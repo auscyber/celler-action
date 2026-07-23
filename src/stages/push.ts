@@ -5,7 +5,7 @@ import stringArgv from "string-argv";
 import { saveStorePaths, getStorePaths, INTERNAL_DRY_RUN } from "../utils";
 
 export const push = async () => {
-	core.startGroup("Push to Attic");
+	core.startGroup("Push to Celler");
 
 	try {
 		const skipPush = core.getInput("skip-push");
@@ -38,7 +38,7 @@ export const push = async () => {
 			}
 
 			if (!INTERNAL_DRY_RUN) {
-				await exec("attic", ["push", ...pushArgs, "--stdin", cache], {
+				await exec("celler", ["push", ...pushArgs, "--stdin", cache], {
 					input: Buffer.from(pushPaths.join("\n")),
 				});
 			} else {
