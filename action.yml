@@ -16,6 +16,9 @@ inputs:
   inputs-from:
     description: "Path to get the `celler` flake input from instead of `github:blitz/celler`"
     required: false
+  flake-ref:
+    description: "Flake reference (installable) to install the `celler` client from instead of `github:blitz/celler#celler`. Ignored if `inputs-from` is set."
+    required: false
   include-paths:
     description: "Regular expressions for matching paths to include when pushing (delimited by newlines)"
     required: false

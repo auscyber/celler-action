@@ -38,6 +38,10 @@ The authorization token to provide to Celler (**optional**).
 
 Path to get the `celler` flake input from instead of `github:blitz/celler` when installing the Celler client (**optional**).
 
+### `flake-ref`
+
+Flake reference (installable) to install the `celler` client from instead of `github:blitz/celler#celler` (**optional**). Ignored if `inputs-from` is set.
+
 ### `push-args`
 
 Additional command-line arguments to pass to `celler push` (**optional**).
