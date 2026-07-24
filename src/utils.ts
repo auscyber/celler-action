@@ -10,17 +10,17 @@ export const INTERNAL_DRY_RUN = ["true", "1", "yes"].includes(
 export const saveStorePaths = async () => {
 	await exec("sh", [
 		"-c",
-		"nix path-info --all --json --json-format 2 > ${RUNNER_TEMP:-/tmp}/attic-action-store-paths",
+		// Lix doesn't have the `--json-format` flag (that's a later
+		// upstream-Nix-only addition), so this relies on the older/only
+		// `--json` schema: an array of objects, each with a `path` field.
+		"nix path-info --all --json > ${RUNNER_TEMP:-/tmp}/attic-action-store-paths",
 	]);
 };
 
 export const getStorePaths = async () => {
 	const raw = JSON.parse(
 		await readFile(`${process.env["RUNNER_TEMP"] || "/tmp"}/attic-action-store-paths`, "utf8"),
-	) as {
-		info: Record<string, unknown>;
-		storeDir: string;
-	};
+	) as Array<{ path: string }>;
 
-	return Object.keys(raw.info).map((k) => `${raw.storeDir}/${k}`);
+	return raw.map((entry) => entry.path);
 };
