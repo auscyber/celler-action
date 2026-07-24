@@ -8,12 +8,13 @@ export const install = async () => {
 	core.info("Installing Celler client");
 
 	const inputsFrom = core.getInput("inputs-from");
+	const flakeRef = core.getInput("flake-ref") || "github:blitz/celler#celler";
 
 	try {
 		if (inputsFrom) {
 			await exec("nix", ["profile", "install", "--inputs-from", inputsFrom, "celler#celler"]);
 		} else {
-			await exec("nix", ["profile", "install", "github:blitz/celler#celler"]);
+			await exec("nix", ["profile", "install", flakeRef]);
 		}
 	} catch (e) {
 		core.setFailed(`Action failed with error: ${e}`);
