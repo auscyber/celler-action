@@ -11,9 +11,9 @@ export const install = async () => {
 
 	try {
 		if (inputsFrom) {
-			await exec("nix", ["profile", "add", "--inputs-from", inputsFrom, "celler#celler"]);
+			await exec("nix", ["profile", "install", "--inputs-from", inputsFrom, "celler#celler"]);
 		} else {
-			await exec("nix", ["profile", "add", "github:blitz/celler#celler"]);
+			await exec("nix", ["profile", "install", "github:blitz/celler#celler"]);
 		}
 	} catch (e) {
 		core.setFailed(`Action failed with error: ${e}`);
