@@ -18,9 +18,16 @@ export const saveStorePaths = async () => {
 };
 
 export const getStorePaths = async () => {
-	const raw = JSON.parse(
+	const raw: unknown = JSON.parse(
 		await readFile(`${process.env["RUNNER_TEMP"] || "/tmp"}/attic-action-store-paths`, "utf8"),
-	) as Array<{ path: string }>;
+	);
 
-	return raw.map((entry) => entry.path);
+	// Lix's `nix path-info --all --json` returns an array of objects, each
+	// with a `path` field. Upstream Nix's default `--json` schema instead
+	// returns an object keyed by store path, so `raw` isn't an array there.
+	if (Array.isArray(raw)) {
+		return (raw as Array<{ path: string }>).map((entry) => entry.path);
+	}
+
+	return Object.keys(raw as Record<string, unknown>);
 };
